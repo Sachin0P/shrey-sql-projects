@@ -1,0 +1,88 @@
+﻿:root {
+  --bg: #f4f7fb;
+  --card: #ffffff;
+  --ink: #1f2937;
+  --muted: #5b6472;
+  --accent: #1769aa;
+  --ok: #0b7a3e;
+  --err: #a01a1a;
+  --line: #dbe3ef;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+  color: var(--ink);
+  background: linear-gradient(180deg, #eef4ff 0%, var(--bg) 38%, #ecf2fb 100%);
+}
+
+.topbar {
+  padding: 16px 24px;
+  border-bottom: 1px solid var(--line);
+  background: #ffffffee;
+  backdrop-filter: blur(6px);
+  position: sticky;
+  top: 0;
+}
+.topbar h1 { margin: 0 0 10px; font-size: 1.2rem; }
+.topbar nav { display: flex; gap: 12px; flex-wrap: wrap; }
+.topbar a {
+  color: var(--accent);
+  text-decoration: none;
+  font-weight: 600;
+}
+
+.container { max-width: 1100px; margin: 20px auto; padding: 0 14px 30px; }
+.panel, .card {
+  background: var(--card);
+  border: 1px solid var(--line);
+  border-radius: 12px;
+  padding: 14px;
+}
+.grid { display: grid; gap: 14px; }
+.grid.cards { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); margin-top: 14px; }
+.card h3 { margin: 0 0 6px; color: var(--muted); font-size: 0.95rem; }
+.card p { margin: 0; font-size: 1.45rem; font-weight: 700; }
+
+.msg { padding: 10px 12px; border-radius: 8px; margin: 0 0 12px; font-weight: 600; }
+.msg.ok { background: #e9f9f0; color: var(--ok); }
+.msg.err { background: #fdecec; color: var(--err); }
+
+form { display: grid; gap: 8px; }
+.inline-form { grid-template-columns: 1fr auto; margin-bottom: 10px; }
+input, select, button {
+  width: 100%;
+  padding: 9px 10px;
+  border-radius: 8px;
+  border: 1px solid #c9d4e5;
+  font: inherit;
+}
+button {
+  border: none;
+  background: var(--accent);
+  color: white;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.panel { margin-top: 14px; }
+.panel h2 { margin: 0 0 10px; font-size: 1rem; }
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.92rem;
+}
+th, td {
+  border-bottom: 1px solid var(--line);
+  text-align: left;
+  padding: 8px;
+}
+th { color: var(--muted); font-weight: 700; }
+
+@media (max-width: 860px) {
+  .grid.cards { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .grid.two { grid-template-columns: 1fr; }
+}

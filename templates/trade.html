@@ -1,0 +1,87 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{.Title}} | Stock Portfolio DBMS</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Trading Console</h1>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/trade">Trade</a>
+      <a href="/transactions">Transactions</a>
+      <a href="/reports">Reports</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {{if .Message}}<p class="msg ok">{{.Message}}</p>{{end}}
+    {{if .Error}}<p class="msg err">{{.Error}}</p>{{end}}
+
+    <section class="grid two">
+      <article class="panel">
+        <h2>BUY</h2>
+        <form method="post" action="/trade/buy">
+          <select name="investor_id" required>
+            <option value="">Select Investor</option>
+            {{range .Investors}}<option value="{{.ID}}">{{.ID}} - {{.Name}}</option>{{end}}
+          </select>
+          <select name="stock_id" required>
+            <option value="">Select Stock</option>
+            {{range .Stocks}}<option value="{{.ID}}">{{.Symbol}} ({{printf "%.2f" .Current}})</option>{{end}}
+          </select>
+          <input name="quantity" type="number" min="1" placeholder="Quantity" required />
+          <input name="price" type="number" min="0.01" step="0.01" placeholder="Buy Price" required />
+          <button type="submit">Execute BUY</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h2>SELL</h2>
+        <form method="post" action="/trade/sell">
+          <select name="investor_id" required>
+            <option value="">Select Investor</option>
+            {{range .Investors}}<option value="{{.ID}}">{{.ID}} - {{.Name}}</option>{{end}}
+          </select>
+          <select name="stock_id" required>
+            <option value="">Select Stock</option>
+            {{range .Stocks}}<option value="{{.ID}}">{{.Symbol}} ({{printf "%.2f" .Current}})</option>{{end}}
+          </select>
+          <input name="quantity" type="number" min="1" placeholder="Quantity" required />
+          <input name="price" type="number" min="0.01" step="0.01" placeholder="Sell Price" required />
+          <button type="submit">Execute SELL</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>View Holdings by Investor</h2>
+      <form method="get" action="/trade" class="inline-form">
+        <select name="investor_id" required>
+          <option value="">Select Investor</option>
+          {{range .Investors}}<option value="{{.ID}}">{{.ID}} - {{.Name}}</option>{{end}}
+        </select>
+        <button type="submit">Load Holdings</button>
+      </form>
+
+      <table>
+        <thead><tr><th>Symbol</th><th>Name</th><th>Qty</th><th>Avg Buy</th><th>LTP</th><th>Value</th><th>Unrealized P/L</th></tr></thead>
+        <tbody>
+          {{range .Holdings}}
+            <tr>
+              <td>{{.Symbol}}</td><td>{{.Name}}</td><td>{{.Quantity}}</td>
+              <td>{{printf "%.2f" .AvgPrice}}</td><td>{{printf "%.2f" .LTP}}</td>
+              <td>{{printf "%.2f" .Value}}</td><td>{{printf "%.2f" .PnL}}</td>
+            </tr>
+          {{else}}
+            <tr><td colspan="7">Select investor to view holdings</td></tr>
+          {{end}}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

@@ -1,0 +1,38 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{.Title}} | Stock Portfolio DBMS</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Transaction History</h1>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/trade">Trade</a>
+      <a href="/transactions">Transactions</a>
+      <a href="/reports">Reports</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <table>
+        <thead><tr><th>ID</th><th>Investor</th><th>Symbol</th><th>Type</th><th>Qty</th><th>Price</th><th>Date</th></tr></thead>
+        <tbody>
+          {{range .Trades}}
+            <tr>
+              <td>{{.ID}}</td><td>{{.Investor}}</td><td>{{.Symbol}}</td>
+              <td>{{.Type}}</td><td>{{.Quantity}}</td><td>{{printf "%.2f" .Price}}</td><td>{{.Date}}</td>
+            </tr>
+          {{else}}
+            <tr><td colspan="7">No transactions found</td></tr>
+          {{end}}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

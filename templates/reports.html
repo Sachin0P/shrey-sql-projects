@@ -1,0 +1,41 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{.Title}} | Stock Portfolio DBMS</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Reports and Analytics</h1>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/trade">Trade</a>
+      <a href="/transactions">Transactions</a>
+      <a href="/reports">Reports</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    <section class="panel">
+      <h2>Sector-wise Investment Report</h2>
+      <table>
+        <thead>
+          <tr><th>Sector</th><th>Invested</th><th>Current Value</th><th>Unrealized P/L</th><th>#Stocks</th></tr>
+        </thead>
+        <tbody>
+          {{range .Sectors}}
+            <tr>
+              <td>{{.Sector}}</td><td>{{printf "%.2f" .Invested}}</td><td>{{printf "%.2f" .Current}}</td>
+              <td>{{printf "%.2f" .Unrealized}}</td><td>{{.StockCount}}</td>
+            </tr>
+          {{else}}
+            <tr><td colspan="5">No holdings data available</td></tr>
+          {{end}}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>

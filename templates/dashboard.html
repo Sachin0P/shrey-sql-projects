@@ -1,0 +1,104 @@
+﻿<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>{{.Title}} | Stock Portfolio DBMS</title>
+  <link rel="stylesheet" href="/static/styles.css" />
+</head>
+<body>
+  <header class="topbar">
+    <h1>Stock Portfolio and Trading Management System</h1>
+    <nav>
+      <a href="/">Dashboard</a>
+      <a href="/trade">Trade</a>
+      <a href="/transactions">Transactions</a>
+      <a href="/reports">Reports</a>
+    </nav>
+  </header>
+
+  <main class="container">
+    {{if .Message}}<p class="msg ok">{{.Message}}</p>{{end}}
+    {{if .Error}}<p class="msg err">{{.Error}}</p>{{end}}
+
+    <section class="grid cards">
+      <article class="card"><h3>Investors</h3><p>{{.Stats.Investors}}</p></article>
+      <article class="card"><h3>Stocks</h3><p>{{.Stats.Stocks}}</p></article>
+      <article class="card"><h3>Total Trades</h3><p>{{.Stats.Trades}}</p></article>
+      <article class="card"><h3>Portfolio MV</h3><p>{{printf "%.2f" .Stats.PortfolioMV}}</p></article>
+    </section>
+
+    <section class="grid two">
+      <article class="panel">
+        <h2>Add Investor</h2>
+        <form method="post" action="/investors/add">
+          <input name="name" placeholder="Name" required />
+          <input name="email" type="email" placeholder="Email" required />
+          <input name="phone" placeholder="Phone" />
+          <input name="dob" type="date" />
+          <input name="pan" placeholder="PAN" />
+          <button type="submit">Create Investor</button>
+        </form>
+      </article>
+
+      <article class="panel">
+        <h2>Add Stock</h2>
+        <form method="post" action="/stocks/add">
+          <input name="symbol" placeholder="Symbol (e.g. AAPL)" required />
+          <input name="name" placeholder="Stock Name" required />
+          <input name="sector" placeholder="Sector" required />
+          <input name="price" type="number" step="0.01" placeholder="Current Price" required />
+          <button type="submit">Create Stock</button>
+        </form>
+      </article>
+    </section>
+
+    <section class="grid two">
+      <article class="panel">
+        <h2>Investors</h2>
+        <table>
+          <thead><tr><th>ID</th><th>Name</th><th>Email</th></tr></thead>
+          <tbody>
+            {{range .Investors}}
+              <tr><td>{{.ID}}</td><td>{{.Name}}</td><td>{{.Email}}</td></tr>
+            {{else}}
+              <tr><td colspan="3">No investors yet</td></tr>
+            {{end}}
+          </tbody>
+        </table>
+      </article>
+
+      <article class="panel">
+        <h2>Stocks</h2>
+        <table>
+          <thead><tr><th>Symbol</th><th>Name</th><th>Sector</th><th>LTP</th></tr></thead>
+          <tbody>
+            {{range .Stocks}}
+              <tr><td>{{.Symbol}}</td><td>{{.Name}}</td><td>{{.Sector}}</td><td>{{printf "%.2f" .Current}}</td></tr>
+            {{else}}
+              <tr><td colspan="4">No stocks yet</td></tr>
+            {{end}}
+          </tbody>
+        </table>
+      </article>
+    </section>
+
+    <section class="panel">
+      <h2>Recent Trades</h2>
+      <table>
+        <thead><tr><th>ID</th><th>Investor</th><th>Stock</th><th>Type</th><th>Qty</th><th>Price</th><th>Date</th></tr></thead>
+        <tbody>
+          {{range .Trades}}
+            <tr>
+              <td>{{.ID}}</td><td>{{.Investor}}</td><td>{{.Symbol}}</td><td>{{.Type}}</td>
+              <td>{{.Quantity}}</td><td>{{printf "%.2f" .Price}}</td><td>{{.Date}}</td>
+            </tr>
+          {{else}}
+            <tr><td colspan="7">No trades yet</td></tr>
+          {{end}}
+        </tbody>
+      </table>
+    </section>
+  </main>
+</body>
+</html>
